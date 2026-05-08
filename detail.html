@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chi tiết sản phẩm</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:#f5f5f5;
+}
+
+/* HEADER */
+
+.header{
+  background:#ee4d2d;
+  color:white;
+  padding:18px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  text-decoration:none;
+  font-size:32px;
+  font-weight:bold;
+}
+
+.search{
+  width:500px;
+  padding:12px;
+  border:none;
+  border-radius:5px;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb{
+  max-width:1200px;
+  margin:20px auto;
+  color:#666;
+}
+
+/* DETAIL */
+
+.detail{
+  max-width:1200px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  display:flex;
+  gap:40px;
+  border-radius:10px;
+}
+
+/* LEFT */
+
+.left{
+  width:40%;
+}
+
+.main-img{
+  width:100%;
+  height:450px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.gallery{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.gallery img{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:5px;
+  cursor:pointer;
+  border:2px solid transparent;
+}
+
+.gallery img:hover{
+  border:2px solid #ee4d2d;
+}
+
+/* RIGHT */
+
+.right{
+  flex:1;
+}
+
+.name{
+  font-size:34px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.price{
+  color:#ee4d2d;
+  font-size:38px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+.info{
+  line-height:2;
+  font-size:18px;
+  margin-bottom:25px;
+}
+
+.description{
+  background:#fafafa;
+  padding:20px;
+  border-radius:10px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.buttons{
+  display:flex;
+  gap:20px;
+}
+
+.cart-btn{
+  background:#fff1ee;
+  color:#ee4d2d;
+  border:1px solid #ee4d2d;
+  padding:15px 30px;
+  font-size:18px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.buy-btn{
+  background:#ee4d2d;
+  color:white;
+  border:none;
+  padding:15px 40px;
+  font-size:18px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.buy-btn:hover{
+  background:#d73211;
+}
+
+/* RELATED */
+
+.related{
+  max-width:1200px;
+  margin:40px auto;
+}
+
+.related h2{
+  margin-bottom:20px;
+}
+
+.related-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card h3{
+  margin:10px 0;
+}
+
+.card p{
+  color:#ee4d2d;
+  font-weight:bold;
+  font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+  <a href="index.html" class="logo">
+    PC SHOP
+  </a>
+
+  <input class="search" placeholder="Tìm kiếm sản phẩm...">
+
+</div>
+
+<div class="breadcrumb">
+  Trang chủ > Chi tiết sản phẩm
+</div>
+
+<div style="max-width:1200px;margin:30px auto 0;">
+
+  <a href="index.html" class="back-btn">
+    ← Quay lại
+  </a>
+
+</div>
+
+<div class="detail">
+
+  <div class="left">
+
+
+<img id="mainImage" class="main-img">
+
+<div class="gallery">
+  <img id="g1">
+  <img id="g2">
+  <img id="g3">
+</div>
+
+
+  </div>
+
+  <div class="right">
+
+
+<div class="name" id="name"></div>
+
+<div class="price" id="price"></div>
+
+<div class="info">
+
+  <p><b>Xuất xứ:</b> <span id="origin"></span></p>
+
+  <p><b>Năm sản xuất:</b> <span id="year"></span></p>
+
+  <p><b>Bảo hành:</b> <span id="warranty"></span></p>
+
+  <p><b>Danh mục:</b> <span id="category"></span></p>
+
+</div>
+
+<div class="description">
+
+  <h3>Mô tả sản phẩm</h3>
+
+  <br>
+
+  <div id="description"></div>
+
+</div>
+
+<div class="buttons">
+
+  <button class="cart-btn" onclick="addToCart()">
+    🛒 Thêm vào giỏ
+  </button>
+
+  <button class="buy-btn">
+    Mua ngay
+  </button>
+
+</div>
+
+
+
+  </div>
+
+</div>
+
+<div class="related">
+
+  <h2>Sản phẩm liên quan</h2>
+
+  <div class="related-grid" id="relatedProducts">
+
+  </div>
+
+</div>
+
+<script>
+
+const API = "http://localhost:3000";
+
+const params = new URLSearchParams(window.location.search);
+
+const id = params.get("id");
+
+let product = null;
+
+/* LOAD PRODUCT */
+
+async function loadProduct(){
+
+  const res = await fetch(API + "/product/" + id);
+
+  product = await res.json();
+
+  document.getElementById("mainImage").src = product.image;
+
+  document.getElementById("g1").src = product.image;
+  document.getElementById("g2").src = product.image;
+  document.getElementById("g3").src = product.image;
+
+  document.getElementById("name").innerText = product.name;
+
+  document.getElementById("price").innerText =
+    product.price.toLocaleString() + "đ";
+
+  document.getElementById("origin").innerText =
+    product.origin || "Đang cập nhật";
+
+  document.getElementById("year").innerText =
+    product.year || "Đang cập nhật";
+
+  document.getElementById("warranty").innerText =
+    product.warranty || "Đang cập nhật";
+
+  document.getElementById("category").innerText =
+    product.category;
+
+  document.getElementById("description").innerText =
+    product.description || "Không có mô tả";
+
+  loadRelated();
+}
+
+/* RELATED */
+
+async function loadRelated(){
+
+  const res = await fetch(
+    API + "/products/category/" + product.category
+  );
+
+  const data = await res.json();
+
+  let html = "";
+
+  data.forEach(item => {
+
+    if(item.id != product.id){
+
+      html += `
+        <div class="card"
+          onclick="goDetail(${item.id})">
+
+          <img src="${item.image}">
+
+          <h3>${item.name}</h3>
+
+          <p>
+            ${item.price.toLocaleString()}đ
+          </p>
+
+        </div>
+      `;
+    }
+  });
+
+  document.getElementById("relatedProducts")
+    .innerHTML = html;
+}
+
+/* DETAIL */
+
+function goDetail(id){
+
+  window.location =
+    "detail.html?id=" + id;
+}
+
+/* CART */
+
+function addToCart(){
+
+  let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+  const found =
+    cart.find(i => i.id === product.id);
+
+  if(found){
+    found.quantity++;
+  }else{
+    cart.push({
+      ...product,
+      quantity:1
+    });
+  }
+
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
+
+  alert("Đã thêm vào giỏ hàng");
+}
+
+loadProduct();
+
+</script>
+
+</body>
+</html>
