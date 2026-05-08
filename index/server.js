@@ -3,183 +3,191 @@ const mysql = require("mysql2");
 const cors = require("cors");
 
 const app = express();
+
+/* ================= MIDDLEWARE ================= */
+
 app.use(cors());
+
 app.use(express.json());
 
-/* ================= DEBUG ================= */
-app.use((req, res, next) => {
-  console.log("👉 Request:", req.method, req.url);
-  next();
-});
+app.use(express.static("public"));
 
-/* ================= DATABASE ================= */
+/* ================= MYSQL ================= */
+
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "pc_shop"
+
+    host: process.env.MYSQLHOST,
+
+    user: process.env.MYSQLUSER,
+
+    password: process.env.MYSQLPASSWORD,
+
+    database: process.env.MYSQLDATABASE,
+
+    port: process.env.MYSQLPORT
+
 });
 
-db.connect(err => {
-  if (err) {
-    console.log("❌ DB ERROR:", err);
-  } else {
-    console.log("✅ DB connected");
-  }
-});
+/* CONNECT */
 
-/* ================= ROOT ================= */
-app.get("/", (req, res) => {
-  res.send("🚀 API OK");
+db.connect((err)=>{
+
+    if(err){
+
+        console.log("MYSQL ERROR");
+
+        console.log(err);
+
+    }else{
+
+        console.log("MYSQL CONNECTED");
+
+    }
+
 });
 
 /* ================= PRODUCTS ================= */
 
-// ALL PRODUCTS
-app.get("/products", (req, res) => {
-  db.query("SELECT * FROM products", (err, result) => {
-    if (err) {
-      console.log("❌ PRODUCTS ERROR:", err);
-      return res.status(500).json({ error: "Lỗi server" });
-    }
-    res.json(result);
-  });
-});
-
-// CATEGORY
-app.get("/products/category/:category", (req, res) => {
-  const category = req.params.category;
-
-  db.query(
-    "SELECT * FROM products WHERE category=?",
-    [category],
-    (err, result) => {
-      if (err) {
-        console.log("❌ CATEGORY ERROR:", err);
-        return res.status(500).json({ error: "Lỗi server" });
-      }
-      res.json(result);
-    }
-  );
-});
-
-/* ================= DETAIL (FIX CHÍNH Ở ĐÂY) ================= */
-
-app.get("/product/:id", (req, res) => {
-  const id = parseInt(req.params.id);
-
-  // check id hợp lệ
-  if (isNaN(id)) {
-    return res.status(400).json({ error: "ID không hợp lệ" });
-  }
-
-  db.query(
-    "SELECT * FROM products WHERE id = ?",
-    [id],
-    (err, result) => {
-      if (err) {
-        console.log("❌ DETAIL ERROR:", err);
-        return res.status(500).json({ error: "Lỗi server" });
-      }
-
-      if (!result || result.length === 0) {
-        return res.status(404).json({ error: "Không tìm thấy sản phẩm" });
-      }
-
-      // luôn trả JSON
-      res.json(result[0]);
-    }
-  );
-});
-
-/* ================= AUTH ================= */
-
-// REGISTER
-app.post("/register", (req, res) => {
-  const { name, email, password } = req.body;
-
-  db.query("SELECT * FROM users WHERE email=?", [email], (err, result) => {
-    if (err) {
-      console.log(err);
-      return res.status(500).json({ error: "Lỗi server" });
-    }
-
-    if (result.length > 0) {
-      return res.json({ success: false, message: "Email đã tồn tại" });
-    }
+app.get("/products",(req,res)=>{
 
     db.query(
-      "INSERT INTO users (name,email,password) VALUES (?,?,?)",
-      [name, email, password],
-      () => res.json({ success: true })
+        "SELECT * FROM products",
+        (err,result)=>{
+
+            if(err){
+
+                res.status(500).json(err);
+
+            }else{
+
+                res.json(result);
+
+            }
+
+        }
     );
-  });
+
 });
 
-// LOGIN
-app.post("/login", (req, res) => {
-  const { email, password } = req.body;
+/* ================= PRODUCT DETAIL ================= */
 
-  db.query(
-    "SELECT * FROM users WHERE email=? AND password=?",
-    [email, password],
-    (err, result) => {
-      if (err) {
-        console.log(err);
-        return res.status(500).json({ error: "Lỗi server" });
-      }
+app.get("/product/:id",(req,res)=>{
 
-      if (result.length > 0) {
-        res.json({
-          success: true,
-          user: result[0]
-        });
-      } else {
-        res.json({ success: false });
-      }
-    }
-  );
+    const id = req.params.id;
+
+    db.query(
+
+        "SELECT * FROM products WHERE id=?",
+
+        [id],
+
+        (err,result)=>{
+
+            if(err){
+
+                res.status(500).json(err);
+
+            }else{
+
+                res.json(result[0]);
+
+            }
+
+        }
+
+    );
+
 });
 
-/* ================= ORDER ================= */
+/* ================= REGISTER ================= */
 
-app.post("/order", (req, res) => {
-  const { user_id, cart } = req.body;
+app.post("/register",(req,res)=>{
 
-  if (!cart || cart.length === 0) {
-    return res.status(400).json({ error: "Giỏ hàng trống" });
-  }
+    const {name,email,password} = req.body;
 
-  let total = 0;
-  cart.forEach(i => total += i.price * i.quantity);
+    db.query(
 
-  db.query(
-    "INSERT INTO orders (user_id,total) VALUES (?,?)",
-    [user_id, total],
-    (err, result) => {
-      if (err) {
-        console.log("❌ ORDER ERROR:", err);
-        return res.status(500).json({ error: "Lỗi server" });
-      }
+        "INSERT INTO users(name,email,password) VALUES(?,?,?)",
 
-      const orderId = result.insertId;
+        [name,email,password],
 
-      cart.forEach(i => {
-        db.query(
-          "INSERT INTO order_items (order_id,product_id,quantity,price) VALUES (?,?,?,?)",
-          [orderId, i.id, i.quantity, i.price]
-        );
-      });
+        (err,result)=>{
 
-      res.json({ success: true });
-    }
-  );
+            if(err){
+
+                res.status(500).json(err);
+
+            }else{
+
+                res.json({
+
+                    message:"Đăng ký thành công"
+
+                });
+
+            }
+
+        }
+
+    );
+
 });
 
-/* ================= START ================= */
+/* ================= LOGIN ================= */
 
-const PORT = 3000;
+app.post("/login",(req,res)=>{
 
-app.listen(PORT, () => {
-  console.log("🚀 Server chạy tại: http://localhost:" + PORT);
+    const {email,password} = req.body;
+
+    db.query(
+
+        "SELECT * FROM users WHERE email=? AND password=?",
+
+        [email,password],
+
+        (err,result)=>{
+
+            if(err){
+
+                res.status(500).json(err);
+
+            }else{
+
+                if(result.length > 0){
+
+                    res.json({
+
+                        success:true,
+
+                        user:result[0]
+
+                    });
+
+                }else{
+
+                    res.json({
+
+                        success:false
+
+                    });
+
+                }
+
+            }
+
+        }
+
+    );
+
+});
+
+/* ================= PORT ================= */
+
+const PORT =
+process.env.PORT || 3000;
+
+app.listen(PORT,()=>{
+
+    console.log("SERVER RUNNING");
+
 });
