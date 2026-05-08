@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PC SHOP</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* HEADER */
+
+.header{
+    background:#ee4d2d;
+    padding:15px 50px;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.top-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:35px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.logo a{
+    color:white;
+    text-decoration:none;
+}
+
+.search-box{
+    width:45%;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+}
+
+.header-right{
+    display:flex;
+    gap:20px;
+}
+
+.header-right a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+
+/* MENU */
+
+.menu{
+    background:white;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:15px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu button{
+    border:none;
+    background:#f5f5f5;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.menu button:hover{
+    background:#ee4d2d;
+    color:white;
+}
+
+/* BANNER */
+
+/* BANNER */
+
+.banner{
+    width:95%;
+    height:350px;
+    margin:20px auto;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    background:black;
+}
+
+.slides{
+    width:100%;
+    height:100%;
+    position:relative;
+}
+
+.slide{
+    width:100%;
+    height:100%;
+    position:absolute;
+    opacity:0;
+    transition:1s;
+    cursor:pointer;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(70%);
+}
+
+.slide-content{
+    position:absolute;
+    top:50%;
+    left:60px;
+    transform:translateY(-50%);
+    color:white;
+}
+
+.slide-content h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.slide-content p{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.slide-content button{
+    padding:15px 35px;
+    border:none;
+    background:#ee4d2d;
+    color:white;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.prev,
+.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:25px;
+}
+
+.prev{
+    left:20px;
+}
+
+.next{
+    right:20px;
+}
+/* PRODUCTS */
+
+.products{
+    width:95%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:20px;
+    padding-bottom:50px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    transition:0.3s;
+    cursor:pointer;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+.price{
+    color:#ee4d2d;
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#ee4d2d;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .top-header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .search-box{
+        width:100%;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+    }
+
+}
+/* ================= NEWS GRID ================= */
+
+.news-section{
+    width:95%;
+    margin:60px auto;
+}
+
+.news-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.news-header h2{
+    font-size:32px;
+    border-left:6px solid #ee4d2d;
+    padding-left:15px;
+}
+
+.news-header a{
+    text-decoration:none;
+    color:#ee4d2d;
+    font-weight:bold;
+}
+
+/* GRID */
+
+.news-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+}
+
+/* CARD */
+
+.news-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+
+    transition:0.3s;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    border:1px solid #f0f0f0;
+}
+
+.news-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+
+.news-card img{
+    width:100%;
+    height:180px;
+
+    object-fit:cover;
+
+    transition:0.4s;
+}
+
+.news-card:hover img{
+    transform:scale(1.05);
+}
+
+/* CONTENT */
+
+.news-content{
+    padding:18px;
+}
+
+.news-tag{
+    display:inline-block;
+
+    background:#ee4d2d;
+
+    color:white;
+
+    padding:6px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    margin-bottom:15px;
+}
+
+.news-content h3{
+    font-size:21px;
+
+    margin-bottom:12px;
+
+    line-height:1.5;
+}
+
+.news-content p{
+    color:#666;
+
+    line-height:1.7;
+
+    font-size:15px;
+}
+
+.news-date{
+    margin-top:15px;
+
+    color:#999;
+
+    font-size:14px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    background:#111;
+    color:white;
+    margin-top:60px;
+    padding:50px 8%;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.footer h2{
+    margin-bottom:20px;
+    color:#ee4d2d;
+}
+
+.footer p,
+.footer a{
+    color:#ccc;
+    text-decoration:none;
+    line-height:2;
+}
+
+.footer a:hover{
+    color:#ee4d2d;
+}
+
+.socials{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+.socials a{
+    background:#222;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    background:#ee4d2d;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:40px;
+    color:#888;
+    border-top:1px solid #333;
+    padding-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="top-header">
+
+        <div class="logo">
+            <a href="index.html">
+                PC SHOP
+            </a>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                placeholder="Tìm kiếm sản phẩm..."
+                id="searchInput"
+                onkeyup="searchProducts()"
+            >
+
+        </div>
+
+        <div class="header-right" id="headerRight">
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="menu">
+
+    <button onclick="filterCategory('all')">
+        Tất cả
+    </button>
+
+    <button onclick="filterCategory('pc')">
+        PC
+    </button>
+
+    <button onclick="filterCategory('laptop')">
+        Laptop
+    </button>
+
+    <button onclick="filterCategory('chuot')">
+        Chuột
+    </button>
+
+    <button onclick="filterCategory('banphim')">
+        Bàn phím
+    </button>
+
+    <button onclick="filterCategory('phukien')">
+        Phụ kiện
+    </button>
+
+</div>
+
+<!-- BANNER -->
+
+<!-- BANNER SLIDER -->
+
+<div class="banner">
+
+    <div class="slides" id="slides">
+
+    </div>
+
+    <button class="prev" onclick="prevSlide()">
+        ❮
+    </button>
+
+    <button class="next" onclick="nextSlide()">
+        ❯
+    </button>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="products" id="productList"></div>
+
+<script>
+
+const API = "http://localhost:3000";
+
+let products = [];
+
+/* LOAD PRODUCTS */
+
+async function loadProducts(){
+
+    try{
+
+        const res =
+            await fetch(API + "/products");
+
+        const data =
+            await res.json();
+
+        products = data;
+
+        renderProducts(products);
+        renderBanner();
+
+    }catch(error){
+
+        console.log(error);
+
+    }
+
+}
+/* USER HEADER */
+
+function loadUser(){
+
+    const user =
+        JSON.parse(localStorage.getItem("user"));
+
+    const header =
+        document.getElementById("headerRight");
+
+    // chưa login
+    if(!user){
+
+        header.innerHTML = `
+
+            <a href="login.html">
+                Đăng nhập
+            </a>
+
+            <a href="register.html">
+                Đăng ký
+            </a>
+
+            <a href="cart.html">
+                Giỏ hàng
+            </a>
+
+        `;
+
+    }
+
+    // đã login
+    else{
+
+        header.innerHTML = `
+
+            <span>
+                Xin chào,
+                <b>${user.name}</b>
+            </span>
+
+            <a href="cart.html">
+                Giỏ hàng
+            </a>
+
+            <a href="#"
+                onclick="logout()">
+
+                Logout
+
+            </a>
+
+        `;
+    }
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+    localStorage.removeItem("user");
+
+    alert("Đã đăng xuất");
+
+    window.location = "index.html";
+}
+
+/* RENDER PRODUCTS */
+
+function renderProducts(data){
+
+    const productList =
+        document.getElementById("productList");
+
+    productList.innerHTML = "";
+
+    data.forEach(product=>{
+
+        productList.innerHTML += `
+
+            <div class="card">
+
+                <a href="detail.html?id=${product.id}">
+
+                    <img src="${product.image}">
+
+                </a>
+
+                <div class="card-body">
+
+                    <h3>${product.name}</h3>
+
+                    <div class="price">
+
+                        ${Number(product.price).toLocaleString()}đ
+
+                    </div>
+
+                    <button class="btn"
+                        onclick="addToCart(
+                            ${product.id},
+                            '${product.name}',
+                            ${product.price},
+                            '${product.image}'
+                        )">
+
+                        Thêm vào giỏ hàng
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+/* SEARCH */
+
+function searchProducts(){
+
+    const keyword =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const filtered =
+        products.filter(product=>
+
+            product.name
+            .toLowerCase()
+            .includes(keyword)
+
+        );
+
+    renderProducts(filtered);
+
+}
+
+/* FILTER CATEGORY */
+
+function filterCategory(category){
+
+    if(category === "all"){
+
+        renderProducts(products);
+
+        return;
+    }
+
+    const filtered =
+        products.filter(product=>
+
+            product.category === category
+
+        );
+
+    renderProducts(filtered);
+
+}
+
+/* ADD TO CART */
+
+function addToCart(id,name,price,image){
+
+    let cart =
+        JSON.parse(localStorage.getItem("cart"))
+        || [];
+
+    const existing =
+        cart.find(item=>item.id === id);
+
+    if(existing){
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+            id,
+            name,
+            price,
+            image,
+            quantity:1
+        });
+
+    }
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+}
+
+/* ================= BANNER SLIDER ================= */
+
+let currentSlide = 0;
+
+function renderBanner(){
+
+    const slides =
+        document.getElementById("slides");
+
+    // lấy 5 sản phẩm đầu
+    const bannerProducts =
+        products.slice(0,5);
+
+    let html = "";
+
+    bannerProducts.forEach((product,index)=>{
+
+        html += `
+
+            <div class="
+                slide
+                ${index === 0 ? "active" : ""}
+            ">
+
+                <img src="${product.image}">
+
+                <div class="slide-content">
+
+                    <h1>
+                        ${product.name}
+                    </h1>
+
+                    <p>
+                        ${Number(product.price)
+                        .toLocaleString()}đ
+                    </p>
+
+                    <button
+                        onclick="
+                            window.location=
+                            'detail.html?id=${product.id}'
+                        ">
+
+                        Xem sản phẩm
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+    });
+
+    slides.innerHTML = html;
+}
+
+/* AUTO SLIDE */
+
+function showSlide(index){
+
+    const slides =
+        document.querySelectorAll(".slide");
+
+    slides.forEach(slide=>
+        slide.classList.remove("active")
+    );
+
+    slides[index]
+        .classList.add("active");
+}
+
+function nextSlide(){
+
+    const slides =
+        document.querySelectorAll(".slide");
+
+    currentSlide++;
+
+    if(currentSlide >= slides.length){
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+}
+
+function prevSlide(){
+
+    const slides =
+        document.querySelectorAll(".slide");
+
+    currentSlide--;
+
+    if(currentSlide < 0){
+        currentSlide = slides.length - 1;
+    }
+
+    showSlide(currentSlide);
+}
+
+/* AUTO RUN */
+
+setInterval(()=>{
+
+    const slides =
+        document.querySelectorAll(".slide");
+
+    if(slides.length > 0){
+
+        nextSlide();
+
+    }
+
+},4000);
+/* START */
+
+loadProducts();
+
+loadUser();
+
+</script>
+
+</body>
+
+<!-- ================= NEWS ================= -->
+
+<div class="news-section">
+
+    <!-- HEADER -->
+
+    <div class="news-header">
+
+        <h2>
+            Tin tức công nghệ
+        </h2>
+
+        <a href="#">
+            Xem thêm →
+        </a>
+
+    </div>
+
+    <!-- GRID -->
+
+    <div class="news-grid">
+
+        <!-- CARD -->
+
+        <div
+            class="news-card"
+            onclick="location.href='news-detail.html?id=1'"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1706017280453-8acfe70fc32f?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            >
+
+            <div class="news-content">
+
+                <div class="news-tag">
+                    HOT
+                </div>
+
+                <h3>
+                    RTX 5090 chính thức cập bến
+                </h3>
+
+                <p>
+                    VGA mạnh nhất thế giới đã chính thức mở bán tại PC SHOP.
+                </p>
+
+                <div class="news-date">
+                    2 giờ trước
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div
+            class="news-card"
+            onclick="location.href='news-detail.html?id=2'"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1649269234296-f5130117f4ab?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            >
+
+            <div class="news-content">
+
+                <div class="news-tag">
+                    SALE
+                </div>
+
+                <h3>
+                    Flash Sale Laptop Gaming
+                </h3>
+
+                <p>
+                    ASUS ROG, MSI, Acer Nitro đang giảm cực mạnh tuần này.
+                </p>
+
+                <div class="news-date">
+                    5 giờ trước
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div
+            class="news-card"
+            onclick="location.href='news-detail.html?id=3'"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1708542242485-4c6a81879b9a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            >
+
+            <div class="news-content">
+
+                <div class="news-tag">
+                    NEW
+                </div>
+
+                <h3>
+                    Gear RGB mới nhất 2026
+                </h3>
+
+                <p>
+                    Chuột, bàn phím cơ và tai nghe gaming mới về cực đẹp.
+                </p>
+
+                <div class="news-date">
+                    1 ngày trước
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div
+            class="news-card"
+            onclick="location.href='news-detail.html?id=4'"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop"
+            >
+
+            <div class="news-content">
+
+                <div class="news-tag">
+                    APPLE
+                </div>
+
+                <h3>
+                    Macbook M5 chính thức mở bán
+                </h3>
+
+                <p>
+                    Apple ra mắt Macbook thế hệ mới với chip M5 siêu mạnh.
+                </p>
+
+                <div class="news-date">
+                    2 ngày trước
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= FOOTER ================= -->
+
+<div class="footer">
+
+    <div class="footer-grid">
+
+        <!-- SHOP -->
+
+        <div>
+
+            <h2>PC SHOP</h2>
+
+            <p>
+                Chuyên cung cấp PC Gaming,
+                Laptop, Linh kiện &
+                Gear chính hãng.
+            </p>
+
+        </div>
+
+        <!-- CONTACT -->
+
+        <div>
+
+            <h2>Liên hệ</h2>
+
+            <p>
+                📍 Hà Đông, Hà Nội
+            </p>
+
+            <p>
+                📞 0123 456 789
+            </p>
+
+            <p>
+                ✉️ pcshop@gmail.com
+            </p>
+
+        </div>
+
+        <!-- POLICY -->
+
+        <div>
+
+            <h2>Chính sách</h2>
+
+            <p>
+                <a href="#">
+                    Chính sách bảo hành
+                </a>
+            </p>
+
+            <p>
+                <a href="#">
+                    Chính sách đổi trả
+                </a>
+            </p>
+
+            <p>
+                <a href="#">
+                    Chính sách vận chuyển
+                </a>
+            </p>
+
+        </div>
+
+        <!-- SOCIAL -->
+
+        <div>
+
+            <h2>Mạng xã hội</h2>
+
+            <div class="socials">
+
+                <a href="#">
+                    📘
+                </a>
+
+                <a href="#">
+                    💬
+                </a>
+
+                <a href="#">
+                    📷
+                </a>
+
+                <a href="#">
+                    ▶️
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        © 2026 PC SHOP.
+        All rights reserved.
+
+    </div>
+
+</div>
+</html>
+
